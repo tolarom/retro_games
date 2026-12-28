@@ -1,0 +1,242 @@
+[
+  {
+    "id": "puzzle-blackbox",
+    "title": "Black Box",
+    "genre": "Puzzle",
+    "desc": "Find the hidden balls in the box by bouncing laser beams off them."
+  },
+  {
+    "id": "puzzle-bridges",
+    "title": "Bridges",
+    "genre": "Puzzle",
+    "desc": "Connect all the islands with a network of bridges."
+  },
+  {
+    "id": "puzzle-cube",
+    "title": "Cube",
+    "genre": "Puzzle",
+    "desc": "Pick up all the blue squares by rolling the cube over them."
+  },
+  {
+    "id": "puzzle-dominosa",
+    "title": "Dominosa",
+    "genre": "Puzzle",
+    "desc": "Tile the rectangle with a full set of dominoes."
+  },
+  {
+    "id": "puzzle-fifteen",
+    "title": "Fifteen",
+    "genre": "Puzzle",
+    "desc": "Slide the tiles around to arrange them into order."
+  },
+  {
+    "id": "puzzle-filling",
+    "title": "Filling",
+    "genre": "Puzzle",
+    "desc": "Mark every square with the area of its containing region."
+  },
+  {
+    "id": "puzzle-flip",
+    "title": "Flip",
+    "genre": "Puzzle",
+    "desc": "Flip groups of squares to light them all up at once."
+  },
+  {
+    "id": "puzzle-flood",
+    "title": "Flood",
+    "genre": "Puzzle",
+    "desc": "Turn the grid the same colour in as few flood fills as possible."
+  },
+  {
+    "id": "puzzle-galaxies",
+    "title": "Galaxies",
+    "genre": "Puzzle",
+    "desc": "Divide the grid into rotationally symmetric regions each centred on a dot."
+  },
+  {
+    "id": "puzzle-guess",
+    "title": "Guess",
+    "genre": "Puzzle",
+    "desc": "Guess the hidden combination of colours."
+  },
+  {
+    "id": "puzzle-inertia",
+    "title": "Inertia",
+    "genre": "Puzzle",
+    "desc": "Collect all the gems without running into any of the mines."
+  },
+  {
+    "id": "puzzle-keen",
+    "title": "Keen",
+    "genre": "Puzzle",
+    "desc": "Complete the latin square in accordance with the arithmetic clues."
+  },
+  {
+    "id": "puzzle-lightup",
+    "title": "Light Up",
+    "genre": "Puzzle",
+    "desc": "Place bulbs to light up all the squares."
+  },
+  {
+    "id": "puzzle-loopy",
+    "title": "Loopy",
+    "genre": "Puzzle",
+    "desc": "Draw a single closed loop, given clues about number of adjacent edges."
+  },
+  {
+    "id": "puzzle-magnets",
+    "title": "Magnets",
+    "genre": "Puzzle",
+    "desc": "Place magnets to satisfy the clues and avoid like poles touching."
+  },
+  {
+    "id": "puzzle-map",
+    "title": "Map",
+    "genre": "Puzzle",
+    "desc": "Colour the map so that adjacent regions are never the same colour."
+  },
+  {
+    "id": "puzzle-mines",
+    "title": "Mines",
+    "genre": "Puzzle",
+    "desc": "Find all the mines without treading on any of them."
+  },
+  {
+    "id": "puzzle-mosaic",
+    "title": "Mosaic",
+    "genre": "Puzzle",
+    "desc": "Fill in the grid given clues about number of nearby black squares."
+  },
+  {
+    "id": "puzzle-net",
+    "title": "Net",
+    "genre": "Puzzle",
+    "desc": "Rotate each tile to reassemble the network."
+  },
+  {
+    "id": "puzzle-netslide",
+    "title": "Netslide",
+    "genre": "Puzzle",
+    "desc": "Slide a row at a time to reassemble the network."
+  },
+  {
+    "id": "puzzle-palisade",
+    "title": "Palisade",
+    "genre": "Puzzle",
+    "desc": "Divide the grid into equal-sized areas in accordance with the clues."
+  },
+  {
+    "id": "puzzle-pattern",
+    "title": "Pattern",
+    "genre": "Puzzle",
+    "desc": "Fill in the pattern in the grid, given only the lengths of runs of black squares."
+  },
+  {
+    "id": "puzzle-pearl",
+    "title": "Pearl",
+    "genre": "Puzzle",
+    "desc": "Draw a single closed loop, given clues about corner and straight squares."
+  },
+  {
+    "id": "puzzle-pegs",
+    "title": "Pegs",
+    "genre": "Puzzle",
+    "desc": "Jump pegs over each other to remove all but one."
+  },
+  {
+    "id": "puzzle-range",
+    "title": "Range",
+    "genre": "Puzzle",
+    "desc": "Place black squares to limit the visible distance from each numbered cell."
+  },
+  {
+    "id": "puzzle-rect",
+    "title": "Rectangles",
+    "genre": "Puzzle",
+    "desc": "Divide the grid into rectangles with areas equal to the numbers."
+  },
+  {
+    "id": "puzzle-samegame",
+    "title": "Same Game",
+    "genre": "Puzzle",
+    "desc": "Clear the grid by removing touching groups of the same colour squares."
+  },
+  {
+    "id": "puzzle-signpost",
+    "title": "Signpost",
+    "genre": "Puzzle",
+    "desc": "Connect the squares into a path following the arrows."
+  },
+  {
+    "id": "puzzle-singles",
+    "title": "Singles",
+    "genre": "Puzzle",
+    "desc": "Black out the right set of duplicate numbers."
+  },
+  {
+    "id": "puzzle-sixteen",
+    "title": "Sixteen",
+    "genre": "Puzzle",
+    "desc": "Slide a row at a time to arrange the tiles into order."
+  },
+  {
+    "id": "puzzle-slant",
+    "title": "Slant",
+    "genre": "Puzzle",
+    "desc": "Draw a maze of slanting lines that matches the clues."
+  },
+  {
+    "id": "puzzle-solo",
+    "title": "Solo",
+    "genre": "Puzzle",
+    "desc": "Fill in the grid so that each row, column and square block contains one of every digit."
+  },
+  {
+    "id": "puzzle-tents",
+    "title": "Tents",
+    "genre": "Puzzle",
+    "desc": "Place a tent next to each tree."
+  },
+  {
+    "id": "puzzle-towers",
+    "title": "Towers",
+    "genre": "Puzzle",
+    "desc": "Complete the latin square of towers in accordance with the clues."
+  },
+  {
+    "id": "puzzle-tracks",
+    "title": "Tracks",
+    "genre": "Puzzle",
+    "desc": "Fill in the railway track according to the clues."
+  },
+  {
+    "id": "puzzle-twiddle",
+    "title": "Twiddle",
+    "genre": "Puzzle",
+    "desc": "Rotate the tiles around themselves to arrange them into order."
+  },
+  {
+    "id": "puzzle-undead",
+    "title": "Undead",
+    "genre": "Puzzle",
+    "desc": "Place ghosts, vampires and zombies so that the right numbers of them can be seen in mirrors."
+  },
+  {
+    "id": "puzzle-unequal",
+    "title": "Unequal",
+    "genre": "Puzzle",
+    "desc": "Complete the latin square in accordance with the > signs."
+  },
+  {
+    "id": "puzzle-unruly",
+    "title": "Unruly",
+    "genre": "Puzzle",
+    "desc": "Fill in the black and white grid to avoid runs of three."
+  },
+  {
+    "id": "puzzle-untangle",
+    "title": "Untangle",
+    "genre": "Puzzle",
+    "desc": "Reposition the points so that the lines do not cross."
+  }
+]

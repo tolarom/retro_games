@@ -1,0 +1,135 @@
+[
+  {
+    "id": "cards-agnes",
+    "title": "Agnes",
+    "genre": "Cards",
+    "desc": "A Agnes deal from the Solitairey collection.",
+    "preview": "agnes"
+  },
+  {
+    "id": "cards-flower-garden",
+    "title": "Flower Garden",
+    "genre": "Cards",
+    "desc": "A Flower Garden deal from the Solitairey collection.",
+    "preview": "flower-garden"
+  },
+  {
+    "id": "cards-forty-thieves",
+    "title": "Forty Thieves",
+    "genre": "Cards",
+    "desc": "A Forty Thieves deal from the Solitairey collection.",
+    "preview": "forty-thieves"
+  },
+  {
+    "id": "cards-freecell",
+    "title": "FreeCell",
+    "genre": "Cards",
+    "desc": "A FreeCell deal from the Solitairey collection.",
+    "preview": "freecell"
+  },
+  {
+    "id": "cards-golf",
+    "title": "Golf",
+    "genre": "Cards",
+    "desc": "A Golf deal from the Solitairey collection.",
+    "preview": "golf"
+  },
+  {
+    "id": "cards-grandfathers-clock",
+    "title": "Grandfather's Clock",
+    "genre": "Cards",
+    "desc": "A Grandfather's Clock deal from the Solitairey collection.",
+    "preview": "gclock"
+  },
+  {
+    "id": "cards-klondike",
+    "title": "Klondike",
+    "genre": "Cards",
+    "desc": "A Klondike deal from the Solitairey collection.",
+    "preview": "klondike"
+  },
+  {
+    "id": "cards-klondike1t",
+    "title": "Klondike (Vegas Style)",
+    "genre": "Cards",
+    "desc": "A Klondike (Vegas Style) deal from the Solitairey collection.",
+    "preview": "klondike1t"
+  },
+  {
+    "id": "cards-monte-carlo",
+    "title": "Monte Carlo",
+    "genre": "Cards",
+    "desc": "A Monte Carlo deal from the Solitairey collection.",
+    "preview": "montecarlo"
+  },
+  {
+    "id": "cards-pyramid",
+    "title": "Pyramid",
+    "genre": "Cards",
+    "desc": "A Pyramid deal from the Solitairey collection.",
+    "preview": "pyramid"
+  },
+  {
+    "id": "cards-russian-solitaire",
+    "title": "Russian Solitaire",
+    "genre": "Cards",
+    "desc": "A Russian Solitaire deal from the Solitairey collection.",
+    "preview": "yukon"
+  },
+  {
+    "id": "cards-scorpion",
+    "title": "Scorpion",
+    "genre": "Cards",
+    "desc": "A Scorpion deal from the Solitairey collection.",
+    "preview": "scorpion"
+  },
+  {
+    "id": "cards-spider",
+    "title": "Spider",
+    "genre": "Cards",
+    "desc": "A Spider deal from the Solitairey collection.",
+    "preview": "spider"
+  },
+  {
+    "id": "cards-spider1s",
+    "title": "Spider (1 Suit)",
+    "genre": "Cards",
+    "desc": "A Spider (1 Suit) deal from the Solitairey collection.",
+    "preview": "spider1s"
+  },
+  {
+    "id": "cards-spider2s",
+    "title": "Spider (2 Suits)",
+    "genre": "Cards",
+    "desc": "A Spider (2 Suits) deal from the Solitairey collection.",
+    "preview": "spider2s"
+  },
+  {
+    "id": "cards-spiderette",
+    "title": "Spiderette",
+    "genre": "Cards",
+    "desc": "A Spiderette deal from the Solitairey collection.",
+    "preview": "spiderette"
+  },
+  {
+    "id": "cards-tri-towers",
+    "title": "Tri Towers",
+    "genre": "Cards",
+    "desc": "A Tri Towers deal from the Solitairey collection.",
+    "preview": "tritowers"
+  },
+  {
+    "id": "cards-will-o-the-wisp",
+    "title": "Will O' The Wisp",
+    "genre": "Cards",
+    "desc": "A Will O' The Wisp deal from the Solitairey collection.",
+    "preview": "will-o-the-wisp"
+  },
+  {
+    "id": "cards-yukon",
+    "title": "Yukon",
+    "genre": "Cards",
+    "desc": "A Yukon deal from the Solitairey collection.",
+    "preview": "yukon"
+  }
+]
