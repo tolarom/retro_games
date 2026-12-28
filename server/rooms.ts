@@ -147,9 +147,35 @@ function expirePageExits(room: Room, now: number) {
 export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => void) {
   const path = req.url?.split('?')[0] || ''
   if (!path.startsWith('/api/tic-tac-toe/')) return next()
+  const origin = req.headers.origin
+  const allowedOrigin = process.env.ROOM_ALLOWED_ORIGIN
+  const corsHeaders: Record<string, string> = {}
   function send(status: number, data: unknown) {
-    res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+    res.writeHead(status, {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      ...corsHeaders,
+    })
     res.end(JSON.stringify(data))
+  }
+  if (typeof origin === 'string') {
+    let allowed = origin === allowedOrigin
+    try {
+      allowed ||= new URL(origin).host === req.headers.host
+    } catch {}
+    if (!allowed) return send(403, { error: 'This web origin is not allowed.' })
+    corsHeaders['Access-Control-Allow-Origin'] = origin
+    corsHeaders.Vary = 'Origin'
+  }
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, {
+      ...corsHeaders,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers':
+        'Authorization, X-Page-Presence, X-Game-Type, X-Round-Version, X-Player-Mark, X-Cell, X-Gomoku-X, X-Gomoku-Y, X-Chess-From, X-Chess-To, X-Chess-Promotion',
+      'Access-Control-Max-Age': '86400',
+    })
+    return res.end()
   }
   const key = req.headers.authorization?.match(/^Bearer ([0-9a-f]{48})$/)?.[1]
   const presenceHeader = req.headers['x-page-presence']

@@ -3,6 +3,10 @@ import type { ChessMove } from './chessGame'
 import type { GomokuMove } from './gridGame'
 type Mark = 'X' | 'O'
 export type OnlineGame = 'tic-tac-toe' | 'connect-four' | 'gomoku' | 'chess'
+const roomApiBase = (import.meta.env.VITE_ROOM_API_URL || '').replace(/\/+$/, '')
+function roomApiUrl(path: string) {
+  return `${roomApiBase}/api/tic-tac-toe/${path}`
+}
 export type RoomState = {
   game: OnlineGame
   columns: number
@@ -53,7 +57,7 @@ export function useTicRoom(
   })
   const aborter = new AbortController()
   async function request(path: string, post: boolean, extra: Record<string, string> = {}) {
-    const res = await fetch('/api/tic-tac-toe/' + path, {
+    const res = await fetch(roomApiUrl(path), {
       method: post ? 'POST' : 'GET',
       headers: { Authorization: 'Bearer ' + auth, 'X-Page-Presence': presence, ...extra },
       signal: aborter.signal,
@@ -241,7 +245,7 @@ export function useTicRoom(
     clearTimeout(timer)
     clearSavedSession()
     if (room.value && auth && !hostLeft.value) {
-      void fetch('/api/tic-tac-toe/' + room.value + '/leave', {
+      void fetch(roomApiUrl(room.value + '/leave'), {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + auth, 'X-Page-Presence': presence },
         keepalive: true,
@@ -251,7 +255,7 @@ export function useTicRoom(
   function handlePageHide() {
     if (!room.value || !auth || hostLeft.value || closed || pageExitSent) return
     pageExitSent = true
-    void fetch('/api/tic-tac-toe/' + room.value + '/page-exit', {
+    void fetch(roomApiUrl(room.value + '/page-exit'), {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + auth, 'X-Page-Presence': presence },
       keepalive: true,

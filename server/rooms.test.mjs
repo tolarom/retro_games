@@ -18,17 +18,36 @@ function request(path, method, key, headers = {}) {
       ...headers,
     },
   }
+  let responseHeaders
   const res = {
-    writeHead(code) {
+    writeHead(code, headers) {
       status = code
+      responseHeaders = headers
     },
     end(value) {
-      body = JSON.parse(value)
+      body = value ? JSON.parse(value) : undefined
     },
   }
   roomApi(req, res, () => assert.fail('Unexpected request path'))
-  return { status, body }
+  return { status, body, headers: responseHeaders }
 }
+
+test('room API supports configured cross-origin browser requests', () => {
+  const previousOrigin = process.env.ROOM_ALLOWED_ORIGIN
+  process.env.ROOM_ALLOWED_ORIGIN = 'https://arcade.example'
+  try {
+    const preflight = request('create', 'OPTIONS', hostKey, { origin: 'https://arcade.example' })
+    assert.equal(preflight.status, 204)
+    assert.equal(preflight.headers['Access-Control-Allow-Origin'], 'https://arcade.example')
+    assert.match(preflight.headers['Access-Control-Allow-Headers'], /Authorization/)
+
+    const blocked = request('create', 'POST', hostKey, { origin: 'https://other.example' })
+    assert.equal(blocked.status, 403)
+  } finally {
+    if (previousOrigin === undefined) delete process.env.ROOM_ALLOWED_ORIGIN
+    else process.env.ROOM_ALLOWED_ORIGIN = previousOrigin
+  }
+})
 
 function createRoom(game) {
   const headers = game ? { 'x-game-type': game } : {}
