@@ -49,8 +49,8 @@ test('room API supports configured cross-origin browser requests', () => {
   }
 })
 
-function createRoom(game) {
-  const headers = game ? { 'x-game-type': game } : {}
+function createRoom(game, extraHeaders = {}) {
+  const headers = { ...(game ? { 'x-game-type': game } : {}), ...extraHeaders }
   const { status, body } = request('create', 'POST', hostKey, headers)
   assert.equal(status, 201)
   return body.id
@@ -102,6 +102,67 @@ function leave(room, key) {
 function pageExit(room, key, presence = key) {
   return request(`${room}/page-exit`, 'POST', key, { 'x-page-presence': presence })
 }
+
+test('Rek rooms initialize the board, enforce turns, and preserve the forced-capture setting', () => {
+  const room = createRoom('rek', { 'x-rek-forced-capture': 'true' })
+  const { host, guest } = joinBoth(room)
+  assert.equal(guest.game, 'rek')
+  assert.equal(guest.rekBoard.length, 64)
+  assert.equal(guest.rekBoard.filter((cell) => cell?.side === 'X').length, 16)
+  assert.equal(guest.rekForcedCapture, true)
+  assert.equal(guest.rekMoves, 0)
+
+  const hostChoice = choose(room, hostKey, 'X', guest.version)
+  const guestChoice = choose(room, guestKey, 'O', hostChoice.body.version)
+  assert.equal(guestChoice.status, 200)
+
+  const wrongTurn = request(`${room}/rek-move`, 'POST', guestKey, {
+    'x-round-version': String(guestChoice.body.version),
+    'x-rek-from': '16',
+    'x-rek-to': '24',
+  })
+  assert.equal(wrongTurn.status, 409)
+
+  const wrongMoveType = request(`${room}/move`, 'POST', hostKey, {
+    'x-round-version': String(guestChoice.body.version),
+    'x-cell': '16',
+  })
+  assert.equal(wrongMoveType.status, 400)
+  const firstMove = request(`${room}/rek-move`, 'POST', hostKey, {
+    'x-round-version': String(guestChoice.body.version),
+    'x-rek-from': '16',
+    'x-rek-to': '24',
+  })
+  assert.equal(firstMove.status, 200)
+  assert.equal(firstMove.body.rekBoard[16], null)
+  assert.deepEqual(firstMove.body.rekBoard[24], { side: 'X', king: false })
+  assert.equal(firstMove.body.rekMoves, 1)
+
+  const changeSide = choose(room, hostKey, 'O', firstMove.body.version)
+  assert.equal(changeSide.status, 409)
+
+  const restarted = request(`${room}/restart`, 'POST', hostKey, {
+    'x-round-version': String(firstMove.body.version),
+  })
+  assert.equal(restarted.status, 200)
+  assert.equal(restarted.body.rekForcedCapture, true)
+  assert.equal(restarted.body.rekMoves, 0)
+  assert.deepEqual(restarted.body.rekBoard, guest.rekBoard)
+  assert.equal(restarted.body.marksReady, false)
+})
+
+test('room creation only accepts Rek variant settings for Rek rooms', () => {
+  const invalidVariant = request('create', 'POST', hostKey, {
+    'x-game-type': 'chess',
+    'x-rek-forced-capture': 'true',
+  })
+  assert.equal(invalidVariant.status, 400)
+  const invalidValue = request('create', 'POST', hostKey, {
+    'x-game-type': 'rek',
+    'x-rek-forced-capture': 'yes',
+  })
+  assert.equal(invalidValue.status, 400)
+})
 
 test('players join before choosing distinct marks', () => {
   const room = createRoom()

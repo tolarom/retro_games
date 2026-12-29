@@ -226,10 +226,6 @@ watch(hostLeft, (left) => {
   >
     <div class="toolbar">
       <button class="close" @click="closeGame">← Arcade</button>
-      <button v-if="mode && !room" class="secondary" @click="returnToModes">Game modes</button>
-      <button v-if="localStarted || state?.ready" class="secondary" :disabled="busy" @click="rematch">
-        New game
-      </button>
     </div>
     <h2>Chess</h2>
     <section v-if="!room && !localStarted" class="setup">
@@ -285,6 +281,12 @@ watch(hostLeft, (left) => {
         </div>
       </section>
       <aside class="game-sidebar">
+        <div class="sidebar-actions">
+          <button v-if="mode && !room" class="secondary" @click="returnToModes">Game modes</button>
+          <button v-if="localStarted || state?.ready" class="secondary" :disabled="busy" @click="rematch">
+            New game
+          </button>
+        </div>
         <section class="online-room">
           <template v-if="mode === 'local'">
             <div class="room-status connected"><span aria-hidden="true" /><strong>Local two-player game</strong></div>
@@ -357,6 +359,8 @@ watch(hostLeft, (left) => {
 </template>
 
 <style scoped>
+.sidebar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sidebar-actions:empty { display: none; }
 .game-screen {
   box-sizing: border-box;
   width: 100%;

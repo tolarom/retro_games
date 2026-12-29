@@ -115,14 +115,6 @@ function handleEscape(event: KeyboardEvent) {
   >
     <div class="toolbar">
       <button class="close" @click="closeGame">← Arcade</button>
-      <button
-        v-if="localStarted || state?.ready"
-        class="secondary"
-        :disabled="busy"
-        @click="rematch"
-      >
-        Restart game
-      </button>
     </div>
     <h2>Tic Tac Toe</h2>
     <section v-if="!room && !localStarted" class="setup">
@@ -207,6 +199,16 @@ function handleEscape(event: KeyboardEvent) {
         </div>
       </section>
       <aside class="game-sidebar">
+        <div class="sidebar-actions">
+          <button
+            v-if="localStarted || state?.ready"
+            class="secondary"
+            :disabled="busy"
+            @click="rematch"
+          >
+            Restart game
+          </button>
+        </div>
         <section v-if="room" class="online-room">
           <template v-if="state">
             <div class="room-status" :class="{ connected: state.ready }">
@@ -296,6 +298,8 @@ function handleEscape(event: KeyboardEvent) {
   </dialog>
 </template>
 <style scoped>
+.sidebar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sidebar-actions:empty { display: none; }
 .setup {
   display: grid;
   gap: 18px;

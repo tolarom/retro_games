@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
-    "test": "node --test server/rooms.test.mjs src/sudokuScore.test.mjs src/gridGame.test.mjs src/gomokuViewport.test.mjs src/chessGame.test.mjs src/chessPieces.test.mjs public/games/solitairey/js/card-interactions.test.mjs public/games/solitairey/js/board-layout.test.mjs",
+    "test": "node --test server/rooms.test.mjs src/sudokuScore.test.mjs src/gridGame.test.mjs src/gomokuViewport.test.mjs src/chessGame.test.mjs src/chessPieces.test.mjs src/rekGame.test.mjs public/games/solitairey/js/card-interactions.test.mjs public/games/solitairey/js/board-layout.test.mjs",
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",

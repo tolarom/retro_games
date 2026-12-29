@@ -4,6 +4,7 @@ import GamePreview from './GamePreview.vue'
 import TicTacToe from './TicTacToe.vue'
 import OnlineGridGame from './OnlineGridGame.vue'
 import ChessGame from './ChessGame.vue'
+import RekGame from './RekGame.vue'
 import SudokuGame from './SudokuGame.vue'
 import ReflexGame from './ReflexGame.vue'
 import EmbeddedGame from './EmbeddedGame.vue'
@@ -93,6 +94,12 @@ const games: { id: string; title: string; genre: string; desc: string; preview?:
     genre: '2 Player',
     desc: 'Move your pieces, protect your king, and checkmate your opponent.',
   },
+  {
+    id: 'rek',
+    title: 'Rek',
+    genre: '2 Player',
+    desc: 'Play the Cambodian strategy game: slide stars, capture groups, and protect your king.',
+  },
 ]
 const featured = games[0]!
 games.push(...cardGames, ...puzzles)
@@ -105,7 +112,7 @@ const page = ref('Arcade'),
       ? games.find(
           (g) =>
             g.id ===
-            (['connect-four', 'gomoku', 'chess'].includes(
+            (['connect-four', 'gomoku', 'chess', 'rek'].includes(
               new URL(location.href).searchParams.get('game') || '',
             )
               ? new URL(location.href).searchParams.get('game')
@@ -174,7 +181,8 @@ async function close(message?: string) {
     active.value?.id === 'tic-tac-toe' ||
     active.value?.id === 'connect-four' ||
     active.value?.id === 'gomoku' ||
-    active.value?.id === 'chess'
+    active.value?.id === 'chess' ||
+    active.value?.id === 'rek'
   ) {
     const url = new URL(location.href)
     url.searchParams.delete('room')
@@ -339,6 +347,7 @@ async function close(message?: string) {
       @close="close"
     />
     <ChessGame v-else-if="active.id === 'chess'" @close="close" />
+    <RekGame v-else-if="active.id === 'rek'" @close="close" />
     <SudokuGame v-else-if="active.id === 'sudoku'" @close="close" />
     <ReflexGame
       v-else-if="active.id === 'tide' || active.id === 'glow'"
@@ -1087,6 +1096,16 @@ body {
     url('/pixel-stars.png') repeat,
     linear-gradient(165deg, #475c85, #656389 58%, #877084) fixed;
   color: #f5f1fa;
+}
+#app:has(.sky-margins)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url('/pixel-stars.png') repeat,
+    #415b77 url('/library-dusk.png') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
 }
 header {
   background: #344361;

@@ -1,8 +1,9 @@
 import { computed, onUnmounted, ref } from 'vue'
 import type { ChessMove } from './chessGame'
 import type { GomokuMove } from './gridGame'
+import type { RekCell } from './rekGame'
 type Mark = 'X' | 'O'
-export type OnlineGame = 'tic-tac-toe' | 'connect-four' | 'gomoku' | 'chess'
+export type OnlineGame = 'tic-tac-toe' | 'connect-four' | 'gomoku' | 'chess' | 'rek'
 const roomApiBase = (import.meta.env.VITE_ROOM_API_URL || '').replace(/\/+$/, '')
 function roomApiUrl(path: string) {
   return `${roomApiBase}/api/tic-tac-toe/${path}`
@@ -16,6 +17,11 @@ export type RoomState = {
   board: (Mark | null)[]
   gomokuMoves: GomokuMove[]
   chessMoves: ChessMove[]
+  rekBoard: RekCell[]
+  rekForcedCapture: boolean
+  rekCalled: boolean
+  rekForfeitWinner: 'X' | 'O' | null
+  rekMoves: number
   turn: Mark
   version: number
   ready: boolean
@@ -129,7 +135,7 @@ export function useTicRoom(
     }
     if (!closed) timer = setTimeout(poll, 900)
   }
-  async function connect(create: boolean) {
+  async function connect(create: boolean, extraHeaders: Record<string, string> = {}) {
     if (busy.value) return
     busy.value = true
     error.value = ''
@@ -137,7 +143,7 @@ export function useTicRoom(
       if (!auth)
         auth = newPagePresence()
       if (create) {
-        const data = await request('create', true, { 'X-Game-Type': gameType })
+        const data = await request('create', true, { 'X-Game-Type': gameType, ...extraHeaders })
         if (closed) return
         shareHost = data.shareHost || ''
         room.value = data.id
@@ -208,6 +214,24 @@ export function useTicRoom(
           'X-Chess-From': move.from,
           'X-Chess-To': move.to,
           ...(move.promotion ? { 'X-Chess-Promotion': move.promotion } : {}),
+        }),
+      )
+    } catch (e) {
+      issue(e)
+    } finally {
+      busy.value = false
+    }
+  }
+  async function rekMove(from: number, to: number) {
+    if (!state.value || busy.value) return
+    busy.value = true
+    error.value = ''
+    try {
+      update(
+        await request(room.value + '/rek-move', true, {
+          'X-Round-Version': String(state.value.version),
+          'X-Rek-From': String(from),
+          'X-Rek-To': String(to),
         }),
       )
     } catch (e) {
@@ -297,6 +321,7 @@ export function useTicRoom(
     action,
     chooseMark,
     chessMove,
+    rekMove,
     copy,
     leave,
   }

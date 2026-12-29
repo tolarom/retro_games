@@ -303,6 +303,10 @@
   "chess": [
     "Choose Local for two players sharing one device, or Online to invite a friend. In online play, both players choose White or Black after joining; White moves first.",
     "Select a piece to see its legal moves, then select a highlighted square. The king must not move into check; checkmate wins. Castling, en passant, and pawn promotion are supported."
+  ],
+  "rek": [
+    "Choose Local for two players sharing one device, or Online to invite a friend. The board starts in the pictured 8×8 formation with 15 soldiers and one king per side. White (outlined stars) moves first; Black uses filled stars.",
+    "Select a piece, then an empty square along its row or column. Pieces cannot jump. Capture by moving into the gap between two adjacent opposing pieces or by surrounding a connected group so it has no empty adjacent squares. Capturing the king wins."
   ]
 }
 

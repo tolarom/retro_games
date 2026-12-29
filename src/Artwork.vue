@@ -53,6 +53,38 @@ function draw() {
       }
     return
   }
+  if (props.scene === 'rek') {
+    rect(0, 0, w, h, '#a9c5ae')
+    const left = 79,
+      top = 7,
+      size = 82,
+      cell = size / 8
+    for (let row = 0; row < 8; row++)
+      for (let column = 0; column < 8; column++) {
+        rect(
+          left + column * cell,
+          top + row * cell,
+          cell,
+          cell,
+          (row + column) % 2 ? '#70896e' : '#f0dfbd',
+        )
+        const black =
+          row === 5 || (row === 6 && column === 0) || (row === 7 && column > 0)
+        const white =
+          (row === 0 && column < 7) || (row === 1 && column === 7) || row === 2
+        if (!black && !white) continue
+        const king = (black && row === 6 && column === 0) || (white && row === 1 && column === 7)
+        g.font = `${king ? 'bold 15px' : 'bold 12px'} serif`
+        g.textAlign = 'center'
+        g.fillStyle = black ? '#26342c' : '#fffaf0'
+        g.fillText(
+          king ? '●' : black ? '★' : '☆',
+          left + column * cell + cell / 2,
+          top + row * cell + cell * 0.72,
+        )
+      }
+    return
+  }
   if (props.scene === 'connect-four' || props.scene === 'gomoku') {
     const connectFour = props.scene === 'connect-four'
     rect(0, 0, w, h, connectFour ? '#a9c5ae' : '#cbb68c')

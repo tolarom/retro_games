@@ -2,9 +2,10 @@ import { randomBytes } from 'node:crypto'
 import { Chess } from 'chess.js'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { networkInterfaces } from 'node:os'
+import { createRekBoard, getRekWinner, playRekMove, type RekCell } from '../src/rekGame.ts'
 
 type Mark = 'X' | 'O'
-type GameType = 'tic-tac-toe' | 'connect-four' | 'gomoku' | 'chess'
+type GameType = 'tic-tac-toe' | 'connect-four' | 'gomoku' | 'chess' | 'rek'
 type ChessMove = { from: string; to: string; promotion?: 'q' | 'r' | 'b' | 'n' }
 type GomokuMove = { x: number; y: number; mark: Mark }
 type PendingExit = { presence: string; expiresAt: number }
@@ -25,6 +26,11 @@ type Room = {
   board: (Mark | null)[]
   gomokuMoves: GomokuMove[]
   chessMoves: ChessMove[]
+  rekBoard: RekCell[]
+  rekForcedCapture: boolean
+  rekCalled: boolean
+  rekForfeitWinner: Mark | null
+  rekMoves: number
   turn: Mark
   version: number
   touched: number
@@ -38,6 +44,7 @@ const gameRules: Record<GameType, { columns: number; rows: number; winLength: nu
   'connect-four': { columns: 7, rows: 6, winLength: 4 },
   gomoku: { columns: 15, rows: 15, winLength: 5 },
   chess: { columns: 8, rows: 8, winLength: 0 },
+  rek: { columns: 8, rows: 8, winLength: 0 },
 }
 
 function chessPosition(room: Room) {
@@ -105,6 +112,10 @@ function resetRound(room: Room) {
   room.board.fill(null)
   room.gomokuMoves = []
   room.chessMoves = []
+  room.rekBoard = room.game === 'rek' ? createRekBoard() : []
+  room.rekCalled = false
+  room.rekForfeitWinner = null
+  room.rekMoves = 0
   room.turn = 'X'
   room.hostMark = undefined
   room.guestMark = undefined
@@ -172,7 +183,7 @@ export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => v
       ...corsHeaders,
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers':
-        'Authorization, X-Page-Presence, X-Game-Type, X-Round-Version, X-Player-Mark, X-Cell, X-Gomoku-X, X-Gomoku-Y, X-Chess-From, X-Chess-To, X-Chess-Promotion',
+        'Authorization, X-Page-Presence, X-Game-Type, X-Rek-Forced-Capture, X-Round-Version, X-Player-Mark, X-Cell, X-Gomoku-X, X-Gomoku-Y, X-Chess-From, X-Chess-To, X-Chess-Promotion, X-Rek-From, X-Rek-To',
       'Access-Control-Max-Age': '86400',
     })
     return res.end()
@@ -202,6 +213,14 @@ export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => v
           ? (requestedGame as GameType)
           : undefined
     if (!game) return send(400, { error: 'Unknown game type.' })
+    const requestedForcedCapture = req.headers['x-rek-forced-capture']
+    if (
+        (requestedForcedCapture !== undefined &&
+          requestedForcedCapture !== 'true' &&
+          requestedForcedCapture !== 'false') ||
+        (requestedForcedCapture !== undefined && game !== 'rek')
+    )
+        return send(400, { error: 'Invalid Rek variant setting.' })
     for (const [name, r] of rooms) if (now - r.touched > lifetime) rooms.delete(name)
     if (rooms.size >= 5000) return send(503, { error: 'Rooms are busy. Try again later.' })
     const roomId = randomBytes(16).toString('hex')
@@ -216,6 +235,11 @@ export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => v
       board: game === 'gomoku' ? [] : Array(columns * rows).fill(null),
       gomokuMoves: [],
       chessMoves: [],
+      rekBoard: game === 'rek' ? createRekBoard() : [],
+      rekForcedCapture: requestedForcedCapture === 'true',
+      rekCalled: false,
+      rekForfeitWinner: null,
+      rekMoves: 0,
       turn: 'X',
       version: 0,
       touched: now,
@@ -304,6 +328,7 @@ export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => v
   if (
     command === 'move' ||
     command === 'chess-move' ||
+    command === 'rek-move' ||
     command === 'restart' ||
     command === 'choose'
   ) {
@@ -312,7 +337,8 @@ export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => v
     if (!room.guest) return send(409, { error: 'Waiting for your opponent.' })
     if (
       (command === 'chess-move' && room.game !== 'chess') ||
-      (command === 'move' && room.game === 'chess')
+      (command === 'move' && (room.game === 'chess' || room.game === 'rek')) ||
+      (command === 'rek-move' && room.game !== 'rek')
     )
       return send(400, { error: 'That move type does not match this game.' })
     if (command === 'choose') {
@@ -321,7 +347,10 @@ export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => v
       const currentMark = seat === 'host' ? room.hostMark : room.guestMark
       const otherMark = seat === 'host' ? room.guestMark : room.hostMark
       if (
-        (room.board.some(Boolean) || room.gomokuMoves.length > 0 || room.chessMoves.length > 0) &&
+        (room.board.some(Boolean) ||
+          room.gomokuMoves.length > 0 ||
+          room.chessMoves.length > 0 ||
+          room.rekMoves > 0) &&
         currentMark !== mark
       )
         return send(409, { error: 'Marks cannot be changed after a move.' })
@@ -363,6 +392,22 @@ export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => v
         ...(move.promotion ? { promotion: move.promotion as ChessMove['promotion'] } : {}),
       })
       room.turn = chess.turn() === 'w' ? 'X' : 'O'
+    } else if (command === 'rek-move') {
+      const you = seat === 'host' ? room.hostMark : room.guestMark
+      const rawFrom = req.headers['x-rek-from']
+      const rawTo = req.headers['x-rek-to']
+      const from = typeof rawFrom === 'string' && /^\d+$/.test(rawFrom) ? Number(rawFrom) : -1
+      const to = typeof rawTo === 'string' && /^\d+$/.test(rawTo) ? Number(rawTo) : -1
+      const move =
+        room.hostMark && room.guestMark && room.turn === you && !room.rekForfeitWinner && !getRekWinner(room.rekBoard)
+          ? playRekMove(room.rekBoard, room.turn, from, to, room.rekForcedCapture, room.rekCalled)
+          : null
+      if (!move) return send(409, { error: 'That move is unavailable.' })
+      room.rekCalled = move.called
+      room.rekForfeitWinner = move.forfeited ? move.winner : null
+      room.rekBoard = move.board
+      room.turn = move.turn
+      room.rekMoves++
     } else {
       const you = seat === 'host' ? room.hostMark : room.guestMark
       if (!room.hostMark || !room.guestMark || !you)
@@ -421,6 +466,11 @@ export function roomApi(req: IncomingMessage, res: ServerResponse, next: () => v
     role: seat,
     board: room.board,
     chessMoves: room.chessMoves,
+    rekBoard: room.rekBoard,
+    rekForcedCapture: room.rekForcedCapture,
+    rekCalled: room.rekCalled,
+    rekForfeitWinner: room.rekForfeitWinner,
+    rekMoves: room.rekMoves,
     turn: room.turn,
     version: room.version,
     ready: !!room.guest,
