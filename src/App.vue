@@ -201,9 +201,9 @@ async function close(message?: string) {
   </div>
   <header v-show="!active">
     <div class="bar">
-      <a href="#" class="brand" @click.prevent="choose('Arcade')"
-        ><span class="alien"><i /></span>Pocket Arcade</a
-      >
+      <a href="#" class="brand" @click.prevent="choose('Arcade')">
+        <img class="brand-logo" src="/Pocket Arcade pixel logo.png" alt="Pocket Arcade" width="2172" height="724" />
+      </a>
       <nav>
         <button
           v-for="p in ['Arcade', 'Favorites']"
@@ -516,6 +516,7 @@ h3 {
   font-weight: 900;
   letter-spacing: -0.075em;
 }
+.brand-logo { display: block; width: clamp(106px, 15vw, 164px); height: auto; }
 .brand {
   display: flex;
   align-items: center;
